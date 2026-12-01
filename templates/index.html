@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Processing Disorder</title>
+    <link rel="stylesheet" href="/static/style.css">
+        {{ bootstrap.load_css() }}
+</head>
+
+<body id="home">
+    <div id="head">
+        <div>
+            <img id="logo" src="/static/images/APDmonsterlogo.png" alt="logo">
+        </div>
+        <div>
+            <h1>Auto Processing Disorder</h1> <h4>(The Program)</h4>
+        </div>
+    </div>
+
+    <div>
+        <h3>
+            Wanna edit some audio?</h3>
+    </div>
+
+
+    <div>
+        <h3>Insert audio file</h3>
+        <p><a href="{{ url_for('audiopage') }}">Edit File</a>.</p>
+    </div>
+
+    <a href="{{ url_for('easteregg') }}">
+        <img src="{{ url_for('static', filename= 'images/APDfella.png') }}"class="w-50"
+            alt="Asperagus the Blorbo pointing at where you put your file" />
+    </a>
+</body>
+
+</html>
