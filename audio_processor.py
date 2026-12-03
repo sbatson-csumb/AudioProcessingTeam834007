@@ -102,7 +102,7 @@ def pair_start_and_end_matches(
     end_matches,
     start_length,
     sample_rate,
-    max_gap_seconds=180
+    max_gap_seconds=9000
 ):
 
     #pair each start cue with the first end cue after it.
