@@ -20,12 +20,11 @@ def find_matches(
     full_audio,
     snippet,
     sample_rate,
-    threshold=0.70,
+    threshold=0.86,
     minimum_gap_seconds=1.0
 ):
     #finds locations where snippet is similar to full_audio.
     #returns a list of starting sample positions.
-   
 
     snippet = snippet.astype(float)
     full_audio = full_audio.astype(float)
@@ -43,27 +42,36 @@ def find_matches(
     if snippet_norm == 0:
         return []
 
-    snippet = snippet / snippet_norm
+    window = np.ones(snippet_length)
 
-    #correlation between the full audio and the snippet
     correlation = fftconvolve(
         full_audio,
         snippet[::-1],
         mode="valid"
     )
 
-    # full-audio window
-    window = np.ones(snippet_length)
+    window_sum = fftconvolve(
+        full_audio,
+        window,
+        mode="valid"
+    )
 
-    energy = fftconvolve(
+    window_sum_squared = fftconvolve(
         full_audio ** 2,
         window,
         mode="valid"
     )
 
-    energy = np.sqrt(energy) + 1e-10
+    variance = (
+        window_sum_squared
+        - (window_sum ** 2 / snippet_length)
+    )
 
-    similarity = correlation / energy
+    variance = np.maximum(variance, 0)
+
+    similarity = correlation / (
+        snippet_norm * np.sqrt(variance) + 1e-10
+    )
 
     # sort matches first
     possible_matches = np.argsort(similarity)[::-1]
@@ -93,13 +101,17 @@ def pair_start_and_end_matches(
     start_matches,
     end_matches,
     start_length,
-    sample_rate
+    sample_rate,
+    max_gap_seconds=180
 ):
- 
+
     #pair each start cue with the first end cue after it.
 
-
     pairs = []
+
+    max_gap = int(
+        max_gap_seconds * sample_rate
+    )
 
     for start_position in start_matches:
         start_end = start_position + start_length
@@ -107,7 +119,10 @@ def pair_start_and_end_matches(
         later_end_matches = [
             end_position
             for end_position in end_matches
-            if end_position > start_end
+            if (
+                end_position > start_end
+                and end_position - start_position <= max_gap
+            )
         ]
 
         if later_end_matches:
@@ -122,7 +137,7 @@ def remove_audio_between_cues(
     start_cue_file,
     end_cue_file,
     output_file,
-    threshold=0.70
+    threshold=0.86
 ):
     sample_rate = 22050
 
@@ -189,10 +204,28 @@ def remove_audio_between_cues(
 
         removal_ranges.append((start_ms, end_ms))
 
+    removal_ranges.sort()
+
+    merged_ranges = []
+
+    for start_ms, end_ms in removal_ranges:
+        if not merged_ranges:
+            merged_ranges.append((start_ms, end_ms))
+        else:
+            previous_start, previous_end = merged_ranges[-1]
+
+            if start_ms <= previous_end:
+                merged_ranges[-1] = (
+                    previous_start,
+                    max(previous_end, end_ms)
+                )
+            else:
+                merged_ranges.append((start_ms, end_ms))
+
     edited_audio = AudioSegment.empty()
     current_position = 0
 
-    for start_ms, end_ms in removal_ranges:
+    for start_ms, end_ms in merged_ranges:
         edited_audio += audio[current_position:start_ms]
         current_position = end_ms
 
@@ -200,7 +233,7 @@ def remove_audio_between_cues(
 
     edited_audio.export(
         output_file,
-        format=output_file.split(".")[-1]
+        format=output_file.split(".")[-1].lower()
     )
 
     return pairs
@@ -219,7 +252,7 @@ def main():
     parser.add_argument(
         "--threshold",
         type=float,
-        default=0.70,
+        default=0.86,
         help="Similarity threshold from 0.0 to 1.0"
     )
 
@@ -241,20 +274,14 @@ if __name__ == "__main__":
     main()
 
 
-""""""""""
+"""
     run me with
 
-    python audio_processor.py \
-    full_recording.wav \
-    start_cue.wav \
-    end_cue.wav \
-    edited_recording.wav
+python audio_processor.py \
+full_recording.wav \
+start_cue.wav \
+end_cue.wav \
+edited_recording.wav \
+--threshold 0.90
 
-    python audio_processor.py \
-    full_recording.wav \
-    start_cue.wav \
-    end_cue.wav \
-    edited_recording.wav \
-    --threshold 0.55
-
-"""""
+"""
