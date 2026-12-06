@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Audio Processing Disorder</title>
     <link rel="stylesheet" href="/static/style.css">
-        {{ bootstrap.load_css() }}
+    {{ bootstrap.load_css() }}
 </head>
 
 <body id="home">
@@ -15,25 +15,37 @@
             <img id="logo" src="/static/images/APDmonsterlogo.png" alt="logo">
         </div>
         <div>
-            <h1>Auto Processing Disorder</h1> <h4>(The Program)</h4>
+            <h1>Auto Processing Disorder</h1>
+            <h4>(The Program)</h4>
         </div>
     </div>
 
-    <div>
+    <div class="text-center">
         <h3>
             Wanna edit some audio?</h3>
     </div>
 
 
-    <div>
-        <h3>Insert audio file</h3>
-        <p><a href="{{ url_for('audiopage') }}">Edit File</a>.</p>
+    <div class="container mb-4">
+        <div class="card mt-4">
+            <div class="card-body">
+                <h3 class="card-title text-center">Insert Audio File Here!</h3>
+                <form class="text-center" method="POST" action="/">
+                    {{ form.csrf_token }}
+                    {{ form.file_upload.label }}
+                    {{ form.file_upload(size=32) }}
+                    <input type="submit" value="Submit">
+                </form>
+            </div>
+        </div>
     </div>
 
-    <a href="{{ url_for('easteregg') }}">
-        <img src="{{ url_for('static', filename= 'images/APDfella.png') }}"class="w-50"
-            alt="Asperagus the Blorbo pointing at where you put your file" />
-    </a>
+    <div class="text-center">
+        <a href="{{ url_for('easteregg') }}">
+            <img src="{{ url_for('static', filename= 'images/APDfella.png') }}" class="w-75"
+                alt="Asperagus the Blorbo pointing at where you put your file" />
+        </a>
+    </div>
 </body>
 
 </html>
