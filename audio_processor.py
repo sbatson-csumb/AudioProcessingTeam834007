@@ -21,7 +21,7 @@ def find_matches(
     snippet,
     sample_rate,
     threshold=0.86,
-    minimum_gap_seconds=1.0
+    minimum_gap_seconds=10.0
 ):
     #finds locations where snippet is similar to full_audio.
     #returns a list of starting sample positions.
@@ -102,9 +102,9 @@ def pair_start_and_end_matches(
     end_matches,
     start_length,
     sample_rate,
-    max_gap_seconds=9000
+    max_gap_seconds=300,
+    minimum_duration_seconds=15
 ):
-
     #pair each start cue with the first end cue after it.
 
     pairs = []
@@ -112,6 +112,12 @@ def pair_start_and_end_matches(
     max_gap = int(
         max_gap_seconds * sample_rate
     )
+
+    minimum_duration = int(
+        minimum_duration_seconds * sample_rate
+    )
+
+    used_end_matches = set()
 
     for start_position in start_matches:
         start_end = start_position + start_length
@@ -122,12 +128,15 @@ def pair_start_and_end_matches(
             if (
                 end_position > start_end
                 and end_position - start_position <= max_gap
+                and end_position - start_position >= minimum_duration
+                and end_position not in used_end_matches
             )
         ]
 
         if later_end_matches:
             end_position = later_end_matches[0]
             pairs.append((start_position, end_position))
+            used_end_matches.add(end_position)
 
     return pairs
 
@@ -174,12 +183,14 @@ def remove_audio_between_cues(
         start_matches,
         end_matches,
         len(start_cue),
-        sample_rate
+        sample_rate,
+        max_gap_seconds=300,
+        minimum_duration_seconds=15
     )
 
     if not pairs:
         raise ValueError(
-            "No start/end cue pairs were found. "
+            "No valid start/end cue pairs were found. "
             "Try lowering the threshold."
         )
 
@@ -202,7 +213,8 @@ def remove_audio_between_cues(
             len(start_cue) / sample_rate * 1000
         )
 
-        removal_ranges.append((start_ms, end_ms))
+        if 0 < end_ms - start_ms <= 300000:
+            removal_ranges.append((start_ms, end_ms))
 
     removal_ranges.sort()
 
