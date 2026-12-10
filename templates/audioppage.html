@@ -20,8 +20,8 @@
         </div>
     </div>
 
-    <div>
-        <audio src="..." controls>
+    <div class="text-center m-5">
+        <audio src="{{ url_for('audio', filename=filename) }}" controls>
             <button>[insert audiowave thing here]</p>
         </audio>
     </div>
@@ -37,6 +37,28 @@
     </div>
 
     <div id="editing">
+        <h3 class="card-title text-center"> Insert Cues To Find Here </h3>
+        <form class="text-center" method="POST" action="{{ url_for('audiopage', filename=filename) }}" enctype="multipart/form-data">
+            {{ form.csrf_token }}
+            {{ form.start_cue.label }}
+            {{ form.start_cue(size=32) }}
+
+            {{ form.end_cue.label }}
+            {{ form.end_cue(size=32) }}
+
+            <input type="submit" value="Submit">
+
+        </form>
+
+        <!-- Conditionally loads te edited audio files player -->
+        {% if output_name %}
+            <div class="text-center m-5">
+                <audio src="{{ url_for('audio', filename=output_name) }}" controls>
+                    <button>[insert audiowave thing here]</p>
+                </audio>
+            </div>
+        {% endif %}
+
         <div id="timestamps">
             <!-- for the timestamp stuffs, will need to have chosen sections of audio file show up here once selected -->
             <div>

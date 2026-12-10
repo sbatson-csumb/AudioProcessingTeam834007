@@ -30,7 +30,7 @@
         <div class="card mt-4">
             <div class="card-body">
                 <h3 class="card-title text-center">Insert Audio File Here!</h3>
-                <form class="text-center" method="POST" action="/">
+                <form class="text-center" method="POST" action="/" enctype="multipart/form-data">
                     {{ form.csrf_token }}
                     {{ form.file_upload.label }}
                     {{ form.file_upload(size=32) }}
