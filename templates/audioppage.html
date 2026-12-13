@@ -50,6 +50,19 @@
 
         </form>
 
+        <!-- Form for Timestamps -->
+        <form class="text-center" method="POST" action="{{ url_for('audiopage', filename=filename) }}">
+            {{ time_form.csrf_token }}
+
+            {{ time_form.opening_timestamp.label }}
+            {{ time_form.opening_timestamp() }}
+
+            {{ time_form.closing_timestamp.label }}
+            {{ time_form.closing_timestamp() }}
+
+            <input type="submit" value="Trim">
+        </form>
+
         <!-- Conditionally loads te edited audio files player -->
         {% if output_name %}
             <div class="text-center m-5">
