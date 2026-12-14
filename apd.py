@@ -94,6 +94,9 @@ def audiopage(filename):
         # Documentation: https://www.geeksforgeeks.org/python/how-to-change-any-data-type-into-a-string-in-python/
         remove_audio_between_cues(filename_path, saved_sc, saved_ec, str(output_file))
 
+        return redirect(url_for("audiopage", filename=output_name))
+
+
     if time_form.validate_on_submit():
         filename_path = Path("audio") / filename
         output_name = f"{Path(filename).stem}_trimmed{Path(filename).suffix}"
@@ -104,6 +107,9 @@ def audiopage(filename):
             time_form.closing_timestamp.data,
             str(output_file),
         )
+
+        return redirect(url_for("audiopage", filename=output_name))  # NEW
+
 
     return render_template(
         "audioppage.html",

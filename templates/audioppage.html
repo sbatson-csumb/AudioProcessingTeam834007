@@ -7,6 +7,7 @@
     <title>Audio Processing Disorder</title>
     <link rel="stylesheet" href="/static/style.css">
     {{ bootstrap.load_css() }}
+
 </head>
 
 <body id="editor">
@@ -15,8 +16,12 @@
             <img id="logo" src="/static/images/APDmonsterlogo.png" alt="logo">
         </div>
         <div>
-            <h1>Auto Processing Disorder</h1>
+            <h1>Audio Processing Disorder</h1>
             <h4>(The Program)</h4>
+        </div>
+        <div class="text-end">
+            <button type="button" id="help" class="playback-button"
+                    data-bs-toggle="offcanvas" data-bs-target="#help-panel">Help</button>
         </div>
     </div>
 
@@ -26,16 +31,28 @@
         </audio>
     </div>
 
-    <div id="buttons" class="text-center">
-        <div id="playpause">
-            <button class="aud1">Play</button>
-            <button class="aud1">Pause</button>
+    <!-- New Control Insanity (HALP) -->
+    <div id="controls">
+        <div id="waveform"></div>
+        <div class="text-center">
+            <button type="button" id="zoom-out" class="playback-button">Zoom out</button>
+            <button type="button" id="reset-zoom" class="playback-button">Reset zoom</button>
+            <button type="button" id="zoom-in" class="playback-button">Zoom in</button>
+            <span id="zoom-level">100%</span>
+            <button type="button" id="clear-pins" class="playback-button">Clear pins</button>
         </div>
-        <div id="select">
-            <button class="aud1">Select</button>
-        </div>
-    </div>
+        <div id="playback">
+            <div id="seek-row">
+                <span id="current-time">0:00</span>
+                <input type="range" id="seek" min="0" max="100" value="0">
+                <span id="total-time">0:00</span>
+            </div>
+            <div id="button-row" class="text-center">
+                <button type="button" id="back-30" class="playback-button">-30s</button>
+                <button type="button" id="back-5" class="playback-button">-5s</button>
+                <button type="button" id="back-1" class="playback-button">-1s</button>
 
+<<<<<<< Updated upstream
     <div id="editing">
         <h3 class="card-title text-center"> Insert Cues To Find Here </h3>
         <form class="text-center" method="POST" action="{{ url_for('audiopage', filename=filename) }}" enctype="multipart/form-data">
@@ -76,16 +93,352 @@
             <!-- for the timestamp stuffs, will need to have chosen sections of audio file show up here once selected -->
             <div>
                 <p>[scroll box thing]</p>
+=======
+                <button type="button" id="pause" class="playback-button" aria-label="Play">&#9658;</button>
+
+                <button type="button" id="forward-1" class="playback-button">+1s</button>
+                <button type="button" id="forward-5" class="playback-button">+5s</button>
+                <button type="button" id="forward-30" class="playback-button">+30s</button>
+            </div>
+            <div class="text-center">
+                Volume <input type="range" id="volume" min="0" max="100" value="100">
+>>>>>>> Stashed changes
             </div>
         </div>
-        <div id="edit-buttons" class="text-center">
-            <button class="aud2">Search for Similar</button>
-            <button class="aud2">Delete Selection</button>
+        <div id="side-by-side">
+            <div id="cue-finder">
+                <form class="text-center" method="POST" action="{{ url_for('audiopage', filename=filename) }}" enctype="multipart/form-data">
+                    {{ form.csrf_token }}
+
+                    <h5>Cue finder (middle ads)</h5>
+
+                    {{ form.start_cue.label }}
+                    {{ form.start_cue(size=32) }}
+
+                    {{ form.end_cue.label }}
+                    {{ form.end_cue(size=32) }}
+
+                    <label for="match-closeness">Match closeness</label>
+                    <input type="number" id="match-closeness" name="match_closeness"
+                           min="0" max="1" step="0.01" value="0.86">
+
+                    <label for="min-break">Shortest ad break (seconds)</label>
+                    <input type="number" id="min-break" name="min_break"
+                           min="0" value="15">
+
+                    <label for="max-break">Longest ad break (seconds)</label>
+                    <input type="number" id="max-break" name="max_break"
+                           min="0" value="300">
+
+                    <input type="submit" value="Cut middle ads">
+                </form>
+            </div>
+            <div id="trim">
+                <form class="text-center" method="POST" action="{{ url_for('audiopage', filename=filename) }}">
+                    {{ time_form.csrf_token }}
+                    <h5>Trim (opening and closing ads)</h5>
+                    <div class="d-flex justify-content-center gap-2">
+                        <span>Manual</span>
+                        <div class="form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch"
+                                   id="auto-mode" name="auto_mode">
+                        </div>
+                        <label for="auto-mode">Automatic</label>
+                    </div>
+
+                    {{ time_form.opening_timestamp.label }}
+                    {{ time_form.opening_timestamp() }}
+                    <div>
+                        <button type="button" id="opening-minus-5" class="playback-button">-5s</button>
+                        <button type="button" id="opening-minus-3" class="playback-button">-3s</button>
+                        <button type="button" id="opening-minus-1" class="playback-button">-1s</button>
+                        <button type="button" id="opening-plus-1" class="playback-button">+1s</button>
+                        <button type="button" id="opening-plus-3" class="playback-button">+3s</button>
+                        <button type="button" id="opening-plus-5" class="playback-button">+5s</button>
+                        <button type="button" id="use-spot-opening" class="playback-button">Use current spot</button>
+                    </div>
+
+                    {{ time_form.closing_timestamp.label }}
+                    {{ time_form.closing_timestamp() }}
+                    <div>
+                        <button type="button" id="closing-minus-5" class="playback-button">-5s</button>
+                        <button type="button" id="closing-minus-3" class="playback-button">-3s</button>
+                        <button type="button" id="closing-minus-1" class="playback-button">-1s</button>
+                        <button type="button" id="closing-plus-1" class="playback-button">+1s</button>
+                        <button type="button" id="closing-plus-3" class="playback-button">+3s</button>
+                        <button type="button" id="closing-plus-5" class="playback-button">+5s</button>
+                        <button type="button" id="use-spot-closing" class="playback-button">Use current spot</button>
+                    </div>
+
+                    <input type="submit" value="Trim the ends">
+                </form>
+            </div>
         </div>
-        <div id="export" class="text-center">
-            <button class="aud2">Export</button>
+        <div id="later" class="text-center">
+            <button type="button" id="search-similar" class="playback-button">Search for Similar</button>
+            <button type="button" id="delete-selection" class="playback-button">Delete Selection</button>
+            <button type="button" id="export" class="playback-button">Export</button>
         </div>
     </div>
+
+    <!-- Conditionally loads te edited audio files player -->
+    {% if output_name %}
+        <div class="text-center m-5">
+            <audio src="{{ url_for('audio', filename=output_name) }}" controls>
+                <button>[insert audiowave thing here]</p>
+            </audio>
+        </div>
+    {% endif %}
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="help-panel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Help</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <p>Instructions go here.</p>
+        </div>
+    </div>
+
+    <div id="loading" class="d-none position-fixed top-0 start-0 w-100 h-100 bg-dark text-white text-center pt-5"
+         style="z-index: 2000">
+        <div class="spinner-border"></div>
+        <p>Loading audio...</p>
+    </div>
+
+    {{ bootstrap.load_js() }}
+
+    <script src="https://unpkg.com/wavesurfer.js@7/dist/wavesurfer.min.js"></script>
+    <script src="https://unpkg.com/wavesurfer.js@7/dist/plugins/regions.min.js"></script>
+
+    <script>
+        const wavesurfer = WaveSurfer.create({
+            container: "#waveform",
+            media: document.querySelector("audio"),
+        });
+        const regions = wavesurfer.registerPlugin(WaveSurfer.Regions.create());
+
+        const startBox = document.querySelector("#opening_timestamp");
+        const endBox = document.querySelector("#closing_timestamp");
+        let shades = [];
+
+        function shade(start, end) {
+            shades.push(regions.addRegion({
+                start: start,
+                end: end,
+                color: "rgba(0, 0, 0, 0.25)",
+                drag: false,
+                resize: false,
+            }));
+        }
+
+        function shadeEnds() {
+            shades.forEach((region) => region.remove());
+            shades = [];
+
+            const total = wavesurfer.getDuration();
+            const opening = Number(startBox.value);
+            const closing = Number(endBox.value);
+            if (!total) return;
+
+            if (opening > 0) shade(0, Math.min(opening, total));
+            if (closing > 0 && closing < total) shade(closing, total);
+        }
+
+        startBox.addEventListener("input", shadeEnds);
+        endBox.addEventListener("input", shadeEnds);
+        wavesurfer.on("ready", shadeEnds);
+        const loading = document.querySelector("#loading");
+        loading.classList.remove("d-none");
+        wavesurfer.on("ready", () => loading.classList.add("d-none"));
+        wavesurfer.on("error", () => loading.classList.add("d-none"));
+
+        document.querySelectorAll("form").forEach((form) => {
+            form.addEventListener("submit", () => loading.classList.remove("d-none"));
+        });
+
+        window.addEventListener("pageshow", (event) => {
+            if (event.persisted) loading.classList.add("d-none");
+        });
+
+        let zoom = 0;
+
+        function changeZoom(factor) {
+            const fit = wavesurfer.getWidth() / wavesurfer.getDuration();
+            zoom = Math.max(zoom, fit) * factor;
+            zoom = Math.min(zoom, 100);
+            if (zoom < fit * 1.01) zoom = 0;
+            wavesurfer.zoom(zoom);
+        }
+
+        document.querySelector("#waveform").addEventListener("wheel", (event) => {
+            if (!event.ctrlKey) return;
+            event.preventDefault();
+            changeZoom(event.deltaY < 0 ? 1.25 : 0.8);
+        }, { passive: false });
+
+        document.querySelector("#zoom-in").addEventListener("click", () => changeZoom(2));
+        document.querySelector("#zoom-out").addEventListener("click", () => changeZoom(0.5));
+
+        document.querySelector("#reset-zoom").addEventListener("click", () => {
+            zoom = 0;
+            wavesurfer.zoom(0);
+        });
+
+        let pins = [];
+        let selection = null;
+        let dragged = null;
+        let pressX = null;
+        let mouseX = 0;
+        let didDrag = false;
+
+        const waveBox = document.querySelector("#waveform");
+
+        function timeAt(x) {
+            const wave = wavesurfer.getWrapper().getBoundingClientRect();
+            const fraction = (x - wave.left) / wave.width;
+            return Math.min(Math.max(fraction, 0), 1) * wavesurfer.getDuration();
+        }
+
+        function drawSelection() {
+            if (pins.length < 2) {
+                if (selection) selection.remove();
+                selection = null;
+                return;
+            }
+
+            const times = pins.map((pin) => pin.start).sort((a, b) => a - b);
+            if (selection) {
+                selection.setOptions({ start: times[0], end: times[1] });
+            } else {
+                selection = regions.addRegion({
+                    start: times[0],
+                    end: times[1],
+                    color: "rgba(255, 255, 255, 0.35)",
+                    drag: false,
+                    resize: false,
+                });
+            }
+        }
+
+        function clearPins() {
+            pins.forEach((pin) => pin.remove());
+            pins = [];
+            drawSelection();
+        }
+
+        function dropPin(time) {
+            if (pins.length === 2) clearPins();
+            const pin = regions.addRegion({ start: time, color: "black", drag: false });
+            pin.element.style.zIndex = 10;
+            pin.element.style.cursor = "grab";
+            pins.push(pin);
+            drawSelection();
+        }
+
+        function followMouse() {
+            if (!dragged) return;
+            const view = wavesurfer.getWrapper().parentElement.getBoundingClientRect();
+
+            if (mouseX > view.right - 30 && mouseX > pressX) {
+                wavesurfer.setScroll(wavesurfer.getScroll() + 10);
+            }
+            if (mouseX < view.left + 30 && mouseX < pressX) {
+                wavesurfer.setScroll(wavesurfer.getScroll() - 10);
+            }
+
+            dragged.setOptions({ start: timeAt(Math.min(Math.max(mouseX, view.left), view.right)) });
+            drawSelection();
+            requestAnimationFrame(followMouse);
+        }
+
+        waveBox.addEventListener("pointerdown", (event) => {
+            didDrag = false;
+            if (event.button !== 0) return;
+            if (!event.composedPath().includes(wavesurfer.getWrapper())) return;
+            event.preventDefault();
+            pressX = event.clientX;
+            dragged = pins.find((pin) => Math.abs(pin.element.getBoundingClientRect().left - pressX) < 8);
+        });
+
+        window.addEventListener("pointermove", (event) => {
+            mouseX = event.clientX;
+            if (pressX === null || didDrag || Math.abs(mouseX - pressX) < 5) return;
+            didDrag = true;
+            if (!dragged) {
+                clearPins();
+                dropPin(timeAt(pressX));
+                dropPin(timeAt(mouseX));
+                dragged = pins[1];
+            }
+            followMouse();
+        }, true);
+
+        window.addEventListener("pointerup", () => {
+            pressX = null;
+            dragged = null;
+        }, true);
+
+        waveBox.addEventListener("click", (event) => {
+            if (didDrag) event.stopPropagation();
+        }, true);
+
+        waveBox.addEventListener("contextmenu", (event) => {
+            event.preventDefault();
+            dropPin(timeAt(event.clientX));
+        });
+
+        document.querySelector("#clear-pins").addEventListener("click", clearPins);
+        const zoomLabel = document.querySelector("#zoom-level");
+
+        wavesurfer.on("zoom", (level) => {
+            const fit = wavesurfer.getWidth() / wavesurfer.getDuration();
+            const percent = level === 0 ? 100 : (level / fit) * 100;
+            zoomLabel.textContent = Math.round(percent) + "%";
+        });
+        waveBox.addEventListener("wheel", (event) => {
+            if (event.ctrlKey || event.shiftKey) return;
+            if (Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+            event.preventDefault();
+
+            const fit = wavesurfer.getWidth() / wavesurfer.getDuration();
+            const scale = zoom === 0 ? 1 : fit / zoom;
+            const step = Math.max(-5, Math.min(5, event.deltaY / 8)) * scale;
+            const target = wavesurfer.getCurrentTime() + step;
+            wavesurfer.setTime(Math.max(0, Math.min(target, wavesurfer.getDuration())));
+        }, { passive: false });
+
+        const seek = document.querySelector("#seek");
+        const nowLabel = document.querySelector("#current-time");
+        const totalLabel = document.querySelector("#total-time");
+
+        function clock(seconds) {
+            const total = Math.round(seconds * 100);
+            const h = Math.floor(total / 360000);
+            const m = Math.floor(total / 6000) % 60;
+            const s = String(Math.floor(total / 100) % 60).padStart(2, "0");
+            const hundredths = String(total % 100).padStart(2, "0");
+
+            if (wavesurfer.getDuration() >= 3600) {
+                return h + ":" + String(m).padStart(2, "0") + ":" + s + "." + hundredths;
+            }
+            return m + ":" + s + "." + hundredths;
+        }
+
+        wavesurfer.on("ready", () => {
+            seek.step = 0.001;
+            seek.max = wavesurfer.getDuration();
+            nowLabel.textContent = clock(0);
+            totalLabel.textContent = clock(wavesurfer.getDuration());
+        });
+
+        wavesurfer.on("timeupdate", (time) => {
+            seek.value = time;
+            nowLabel.textContent = clock(time);
+        });
+
+        seek.addEventListener("input", () => wavesurfer.setTime(Number(seek.value)));
+    </script>
 </body>
 
 </html>
