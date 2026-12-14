@@ -18,6 +18,9 @@
             <h1>Auto Processing Disorder</h1>
             <h4>(The Program)</h4>
         </div>
+        <div class="text-end">
+            <button type="button" id="help" class="playback-button">Help</button>
+        </div>
     </div>
 
     <div class="text-center m-5">
@@ -28,35 +31,105 @@
 
     <!-- New Control Insanity (HALP) -->
     <div id="controls">
-        <div id="playback"></div>
+        <div id="waveform"> INSERT WAVEFORM HERE </div>
+        <div class="text-center">
+            <button type="button" id="reset-zoom" class="playback-button">Reset zoom</button>
+        </div>
+        <div id="playback">
+            <div id="seek-row">
+                <span id="current-time">0:00</span>
+                <input type="range" id="seek" min="0" max="100" value="0">
+                <span id="total-time">0:00</span>
+            </div>
+            <div id="button-row" class="text-center">
+                <button type="button" id="back-30" class="playback-button">-30s</button>
+                <button type="button" id="back-5" class="playback-button">-5s</button>
+                <button type="button" id="back-1" class="playback-button">-1s</button>
+
+                <button type="button" id="pause" class="playback-button" aria-label="Play">&#9658;</button>
+
+                <button type="button" id="forward-1" class="playback-button">+1s</button>
+                <button type="button" id="forward-5" class="playback-button">+5s</button>
+                <button type="button" id="forward-30" class="playback-button">+30s</button>
+            </div>
+            <div class="text-center">
+                Volume <input type="range" id="volume" min="0" max="100" value="100">
+            </div>
+        </div>
         <div id="side-by-side">
             <div id="cue-finder">
                 <form class="text-center" method="POST" action="{{ url_for('audiopage', filename=filename) }}" enctype="multipart/form-data">
                     {{ form.csrf_token }}
+
+                    <h5>Cue finder (middle ads)</h5>
+
                     {{ form.start_cue.label }}
                     {{ form.start_cue(size=32) }}
 
                     {{ form.end_cue.label }}
                     {{ form.end_cue(size=32) }}
 
-                    <input type="submit" value="Submit">
+                    <label for="match-closeness">Match closeness</label>
+                    <input type="number" id="match-closeness" name="match_closeness"
+                           min="0" max="1" step="0.01" value="0.86">
+
+                    <label for="min-break">Shortest ad break (seconds)</label>
+                    <input type="number" id="min-break" name="min_break"
+                           min="0" value="15">
+
+                    <label for="max-break">Longest ad break (seconds)</label>
+                    <input type="number" id="max-break" name="max_break"
+                           min="0" value="300">
+
+                    <input type="submit" value="Cut middle ads">
                 </form>
             </div>
             <div id="trim">
                 <form class="text-center" method="POST" action="{{ url_for('audiopage', filename=filename) }}">
                     {{ time_form.csrf_token }}
+                    <h5>Trim (opening and closing ads)</h5>
+                    <div class="d-flex justify-content-center gap-2">
+                        <span>Manual</span>
+                        <div class="form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch"
+                                   id="auto-mode" name="auto_mode">
+                        </div>
+                        <label for="auto-mode">Automatic</label>
+                    </div>
 
                     {{ time_form.opening_timestamp.label }}
                     {{ time_form.opening_timestamp() }}
+                    <div>
+                        <button type="button" id="opening-minus-5" class="playback-button">-5s</button>
+                        <button type="button" id="opening-minus-3" class="playback-button">-3s</button>
+                        <button type="button" id="opening-minus-1" class="playback-button">-1s</button>
+                        <button type="button" id="opening-plus-1" class="playback-button">+1s</button>
+                        <button type="button" id="opening-plus-3" class="playback-button">+3s</button>
+                        <button type="button" id="opening-plus-5" class="playback-button">+5s</button>
+                        <button type="button" id="use-spot-opening" class="playback-button">Use current spot</button>
+                    </div>
 
                     {{ time_form.closing_timestamp.label }}
                     {{ time_form.closing_timestamp() }}
+                    <div>
+                        <button type="button" id="closing-minus-5" class="playback-button">-5s</button>
+                        <button type="button" id="closing-minus-3" class="playback-button">-3s</button>
+                        <button type="button" id="closing-minus-1" class="playback-button">-1s</button>
+                        <button type="button" id="closing-plus-1" class="playback-button">+1s</button>
+                        <button type="button" id="closing-plus-3" class="playback-button">+3s</button>
+                        <button type="button" id="closing-plus-5" class="playback-button">+5s</button>
+                        <button type="button" id="use-spot-closing" class="playback-button">Use current spot</button>
+                    </div>
 
-                    <input type="submit" value="Trim">
+                    <input type="submit" value="Trim the ends">
                 </form>
             </div>
         </div>
-        <div id="later"></div>
+        <div id="later" class="text-center">
+            <button type="button" id="search-similar" class="playback-button">Search for Similar</button>
+            <button type="button" id="delete-selection" class="playback-button">Delete Selection</button>
+            <button type="button" id="export" class="playback-button">Export</button>
+        </div>
     </div>
 
     <!-- Conditionally loads te edited audio files player -->
