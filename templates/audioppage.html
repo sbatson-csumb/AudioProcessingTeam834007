@@ -244,20 +244,38 @@
 
         let pins = [];
         let selection = null;
+        let dragged = null;
+        let pressX = null;
+        let mouseX = 0;
+        let didDrag = false;
+
+        const waveBox = document.querySelector("#waveform");
+
+        function timeAt(x) {
+            const wave = wavesurfer.getWrapper().getBoundingClientRect();
+            const fraction = (x - wave.left) / wave.width;
+            return Math.min(Math.max(fraction, 0), 1) * wavesurfer.getDuration();
+        }
 
         function drawSelection() {
-            if (selection) selection.remove();
-            selection = null;
-            if (pins.length < 2) return;
+            if (pins.length < 2) {
+                if (selection) selection.remove();
+                selection = null;
+                return;
+            }
 
             const times = pins.map((pin) => pin.start).sort((a, b) => a - b);
-            selection = regions.addRegion({
-                start: times[0],
-                end: times[1],
-                color: "rgba(255, 255, 255, 0.35)",
-                drag: false,
-                resize: false,
-            });
+            if (selection) {
+                selection.setOptions({ start: times[0], end: times[1] });
+            } else {
+                selection = regions.addRegion({
+                    start: times[0],
+                    end: times[1],
+                    color: "rgba(255, 255, 255, 0.35)",
+                    drag: false,
+                    resize: false,
+                });
+            }
         }
 
         function clearPins() {
@@ -268,20 +286,65 @@
 
         function dropPin(time) {
             if (pins.length === 2) clearPins();
-            const pin = regions.addRegion({ start: time, color: "black" });
+            const pin = regions.addRegion({ start: time, color: "black", drag: false });
             pin.element.style.zIndex = 10;
+            pin.element.style.cursor = "grab";
             pins.push(pin);
             drawSelection();
         }
 
-        document.querySelector("#waveform").addEventListener("contextmenu", (event) => {
+        function followMouse() {
+            if (!dragged) return;
+            const view = wavesurfer.getWrapper().parentElement.getBoundingClientRect();
+
+            if (mouseX > view.right - 30 && mouseX > pressX) {
+                wavesurfer.setScroll(wavesurfer.getScroll() + 10);
+            }
+            if (mouseX < view.left + 30 && mouseX < pressX) {
+                wavesurfer.setScroll(wavesurfer.getScroll() - 10);
+            }
+
+            dragged.setOptions({ start: timeAt(Math.min(Math.max(mouseX, view.left), view.right)) });
+            drawSelection();
+            requestAnimationFrame(followMouse);
+        }
+
+        waveBox.addEventListener("pointerdown", (event) => {
+            didDrag = false;
+            if (event.button !== 0) return;
+            if (!event.composedPath().includes(wavesurfer.getWrapper())) return;
             event.preventDefault();
-            const wave = wavesurfer.getWrapper().getBoundingClientRect();
-            const fraction = (event.clientX - wave.left) / wave.width;
-            dropPin(Math.min(Math.max(fraction, 0), 1) * wavesurfer.getDuration());
+            pressX = event.clientX;
+            dragged = pins.find((pin) => Math.abs(pin.element.getBoundingClientRect().left - pressX) < 8);
         });
 
-        regions.on("region-updated", drawSelection);
+        window.addEventListener("pointermove", (event) => {
+            mouseX = event.clientX;
+            if (pressX === null || didDrag || Math.abs(mouseX - pressX) < 5) return;
+            didDrag = true;
+            if (!dragged) {
+                clearPins();
+                dropPin(timeAt(pressX));
+                dropPin(timeAt(mouseX));
+                dragged = pins[1];
+            }
+            followMouse();
+        }, true);
+
+        window.addEventListener("pointerup", () => {
+            pressX = null;
+            dragged = null;
+        }, true);
+
+        waveBox.addEventListener("click", (event) => {
+            if (didDrag) event.stopPropagation();
+        }, true);
+
+        waveBox.addEventListener("contextmenu", (event) => {
+            event.preventDefault();
+            dropPin(timeAt(event.clientX));
+        });
+
         document.querySelector("#clear-pins").addEventListener("click", clearPins);
         const zoomLabel = document.querySelector("#zoom-level");
 
@@ -290,6 +353,15 @@
             const percent = level === 0 ? 100 : (level / fit) * 100;
             zoomLabel.textContent = Math.round(percent) + "%";
         });
+        waveBox.addEventListener("wheel", (event) => {
+            if (event.ctrlKey || event.shiftKey) return;
+            if (Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+            event.preventDefault();
+
+            const step = Math.max(-5, Math.min(5, event.deltaY / 8));
+            const target = wavesurfer.getCurrentTime() + step;
+            wavesurfer.setTime(Math.max(0, Math.min(target, wavesurfer.getDuration())));
+        }, { passive: false });
     </script>
 </body>
 
