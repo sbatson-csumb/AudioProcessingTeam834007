@@ -16,7 +16,7 @@
             <img id="logo" src="/static/images/APDmonsterlogo.png" alt="logo">
         </div>
         <div>
-            <h1>Auto Processing Disorder</h1>
+            <h1>Audio Processing Disorder</h1>
             <h4>(The Program)</h4>
         </div>
         <div class="text-end">
@@ -35,7 +35,9 @@
     <div id="controls">
         <div id="waveform"></div>
         <div class="text-center">
+            <button type="button" id="zoom-out" class="playback-button">Zoom out</button>
             <button type="button" id="reset-zoom" class="playback-button">Reset zoom</button>
+            <button type="button" id="zoom-in" class="playback-button">Zoom in</button>
         </div>
         <div id="playback">
             <div id="seek-row">
@@ -172,6 +174,38 @@
         loading.classList.remove("d-none");
         wavesurfer.on("ready", () => loading.classList.add("d-none"));
         wavesurfer.on("error", () => loading.classList.add("d-none"));
+
+        document.querySelectorAll("form").forEach((form) => {
+            form.addEventListener("submit", () => loading.classList.remove("d-none"));
+        });
+
+        window.addEventListener("pageshow", (event) => {
+            if (event.persisted) loading.classList.add("d-none");
+        });
+
+        let zoom = 0;
+
+        function changeZoom(factor) {
+            const fit = wavesurfer.getWidth() / wavesurfer.getDuration();
+            zoom = Math.max(zoom, fit) * factor;
+            zoom = Math.min(zoom, 100);
+            if (zoom < fit * 1.01) zoom = 0;
+            wavesurfer.zoom(zoom);
+        }
+
+        document.querySelector("#waveform").addEventListener("wheel", (event) => {
+            if (!event.ctrlKey) return;
+            event.preventDefault();
+            changeZoom(event.deltaY < 0 ? 1.25 : 0.8);
+        }, { passive: false });
+
+        document.querySelector("#zoom-in").addEventListener("click", () => changeZoom(2));
+        document.querySelector("#zoom-out").addEventListener("click", () => changeZoom(0.5));
+
+        document.querySelector("#reset-zoom").addEventListener("click", () => {
+            zoom = 0;
+            wavesurfer.zoom(0);
+        });
     </script>
 </body>
 
