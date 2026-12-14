@@ -63,6 +63,7 @@
             </div>
         </div>
         <div id="side-by-side">
+            <!-- This is the section for finding and removing sections denoted by the audio cues provided -->
             <div id="cue-finder">
                 <form class="text-center" method="POST" action="{{ url_for('audiopage', filename=filename) }}" enctype="multipart/form-data">
                     {{ form.csrf_token }}
@@ -90,6 +91,7 @@
                     <input type="submit" class="transform-button" value="Cut middle ads">
                 </form>
             </div>
+            <!-- This is the trim section -->
             <div id="trim">
                 <form class="text-center" method="POST" action="{{ url_for('audiopage', filename=filename) }}">
                     {{ time_form.csrf_token }}
@@ -134,7 +136,9 @@
         <div id="later" class="text-center">
             <button type="button" id="search-similar" class="playback-button">Search for Similar</button>
             <button type="button" id="delete-selection" class="playback-button">Delete Selection</button>
-            <button type="button" id="export" class="playback-button">Export</button>
+            <!-- This basically looks like a button but it's actually a link that allows you to download the file that was created via this process -->
+            <a id="export" class="playback-button d-inline-block text-decoration-none"
+               href="{{ url_for('audio', filename=filename) }}" download>Export</a>
         </div>
     </div>
 
@@ -153,7 +157,7 @@
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body">
-            <p>Instructions go here.</p>
+            <p>Not even God can help you now...</p>
         </div>
     </div>
 
@@ -400,6 +404,14 @@
         });
 
         seek.addEventListener("input", () => wavesurfer.setTime(Number(seek.value)));
+        const volume = document.querySelector("#volume");
+
+        function applyVolume() {
+            wavesurfer.setVolume(volume.value / 100);
+        }
+
+        volume.addEventListener("input", applyVolume);
+        wavesurfer.on("ready", applyVolume);
     </script>
 </body>
 
