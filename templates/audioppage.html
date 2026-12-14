@@ -87,7 +87,7 @@
                     <input type="number" id="max-break" name="max_break"
                            min="0" value="300">
 
-                    <input type="submit" value="Cut middle ads">
+                    <input type="submit" class="transform-button" value="Cut middle ads">
                 </form>
             </div>
             <div id="trim">
@@ -127,7 +127,7 @@
                         <button type="button" id="use-spot-closing" class="playback-button">Use current spot</button>
                     </div>
 
-                    <input type="submit" value="Trim the ends">
+                    <input type="submit" class="transform-button" value="Trim the ends">
                 </form>
             </div>
         </div>
@@ -171,8 +171,13 @@
     <script>
         const wavesurfer = WaveSurfer.create({
             container: "#waveform",
+            barWidth: 2,
+            waveColor: "#f0b67f",
+            progressColor: "#fe5f55",
             media: document.querySelector("audio"),
         });
+        wavesurfer.on("play", () => wavesurfer.setOptions({ autoCenter: false }));
+        wavesurfer.on("pause", () => wavesurfer.setOptions({ autoCenter: true }));
         const regions = wavesurfer.registerPlugin(WaveSurfer.Regions.create());
 
         const startBox = document.querySelector("#opening_timestamp");
@@ -286,7 +291,7 @@
 
         function dropPin(time) {
             if (pins.length === 2) clearPins();
-            const pin = regions.addRegion({ start: time, color: "black", drag: false });
+            const pin = regions.addRegion({ start: time, color: "#ffffff", drag: false });
             pin.element.style.zIndex = 10;
             pin.element.style.cursor = "grab";
             pins.push(pin);
