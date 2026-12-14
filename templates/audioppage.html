@@ -38,6 +38,7 @@
             <button type="button" id="zoom-out" class="playback-button">Zoom out</button>
             <button type="button" id="reset-zoom" class="playback-button">Reset zoom</button>
             <button type="button" id="zoom-in" class="playback-button">Zoom in</button>
+            <span id="zoom-level">100%</span>
             <button type="button" id="clear-pins" class="playback-button">Clear pins</button>
         </div>
         <div id="playback">
@@ -282,6 +283,13 @@
 
         regions.on("region-updated", drawSelection);
         document.querySelector("#clear-pins").addEventListener("click", clearPins);
+        const zoomLabel = document.querySelector("#zoom-level");
+
+        wavesurfer.on("zoom", (level) => {
+            const fit = wavesurfer.getWidth() / wavesurfer.getDuration();
+            const percent = level === 0 ? 100 : (level / fit) * 100;
+            zoomLabel.textContent = Math.round(percent) + "%";
+        });
     </script>
 </body>
 
