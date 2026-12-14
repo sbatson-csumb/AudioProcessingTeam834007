@@ -95,9 +95,6 @@ def audiopage(filename):
         remove_audio_between_cues(filename_path, saved_sc, saved_ec, str(output_file))
         return redirect(url_for("audiopage", filename=output_name))
 
-        return redirect(url_for("audiopage", filename=output_name))
-
-
     if time_form.validate_on_submit():
         filename_path = Path("audio") / filename
         output_name = f"{Path(filename).stem}_trimmed{Path(filename).suffix}"
@@ -109,9 +106,6 @@ def audiopage(filename):
             str(output_file),
         )
         return redirect(url_for("audiopage", filename=output_name))  # NEW
-
-        return redirect(url_for("audiopage", filename=output_name))  # NEW
-
 
     return render_template(
         "audioppage.html",
