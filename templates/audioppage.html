@@ -26,66 +26,47 @@
         </audio>
     </div>
 
-    <div id="buttons" class="text-center">
-        <div id="playpause">
-            <button class="aud1">Play</button>
-            <button class="aud1">Pause</button>
-        </div>
-        <div id="select">
-            <button class="aud1">Select</button>
-        </div>
-    </div>
+    <!-- New Control Insanity (HALP) -->
+    <div id="controls">
+        <div id="playback"></div>
+        <div id="side-by-side">
+            <div id="cue-finder">
+                <form class="text-center" method="POST" action="{{ url_for('audiopage', filename=filename) }}" enctype="multipart/form-data">
+                    {{ form.csrf_token }}
+                    {{ form.start_cue.label }}
+                    {{ form.start_cue(size=32) }}
 
-    <div id="editing">
-        <h3 class="card-title text-center"> Insert Cues To Find Here </h3>
-        <form class="text-center" method="POST" action="{{ url_for('audiopage', filename=filename) }}" enctype="multipart/form-data">
-            {{ form.csrf_token }}
-            {{ form.start_cue.label }}
-            {{ form.start_cue(size=32) }}
+                    {{ form.end_cue.label }}
+                    {{ form.end_cue(size=32) }}
 
-            {{ form.end_cue.label }}
-            {{ form.end_cue(size=32) }}
-
-            <input type="submit" value="Submit">
-
-        </form>
-
-        <!-- Form for Timestamps -->
-        <form class="text-center" method="POST" action="{{ url_for('audiopage', filename=filename) }}">
-            {{ time_form.csrf_token }}
-
-            {{ time_form.opening_timestamp.label }}
-            {{ time_form.opening_timestamp() }}
-
-            {{ time_form.closing_timestamp.label }}
-            {{ time_form.closing_timestamp() }}
-
-            <input type="submit" value="Trim">
-        </form>
-
-        <!-- Conditionally loads te edited audio files player -->
-        {% if output_name %}
-            <div class="text-center m-5">
-                <audio src="{{ url_for('audio', filename=output_name) }}" controls>
-                    <button>[insert audiowave thing here]</p>
-                </audio>
+                    <input type="submit" value="Submit">
+                </form>
             </div>
-        {% endif %}
+            <div id="trim">
+                <form class="text-center" method="POST" action="{{ url_for('audiopage', filename=filename) }}">
+                    {{ time_form.csrf_token }}
 
-        <div id="timestamps">
-            <!-- for the timestamp stuffs, will need to have chosen sections of audio file show up here once selected -->
-            <div>
-                <p>[scroll box thing]</p>
+                    {{ time_form.opening_timestamp.label }}
+                    {{ time_form.opening_timestamp() }}
+
+                    {{ time_form.closing_timestamp.label }}
+                    {{ time_form.closing_timestamp() }}
+
+                    <input type="submit" value="Trim">
+                </form>
             </div>
         </div>
-        <div id="edit-buttons" class="text-center">
-            <button class="aud2">Search for Similar</button>
-            <button class="aud2">Delete Selection</button>
-        </div>
-        <div id="export" class="text-center">
-            <button class="aud2">Export</button>
-        </div>
+        <div id="later"></div>
     </div>
+
+    <!-- Conditionally loads te edited audio files player -->
+    {% if output_name %}
+        <div class="text-center m-5">
+            <audio src="{{ url_for('audio', filename=output_name) }}" controls>
+                <button>[insert audiowave thing here]</p>
+            </audio>
+        </div>
+    {% endif %}
 </body>
 
 </html>

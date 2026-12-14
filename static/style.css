@@ -31,6 +31,25 @@
     background-color: #342b20;
 }
 
+#controls,
+#cue-finder,
+#trim {
+    border: 2px dashed black;
+    padding: 10px;
+}
+
+#side-by-side {
+    display: flex;
+    gap: 10px;
+}
+
+#cue-finder {
+    flex: 2;
+}
+#trim {
+    flex: 3;
+}
+
 #editing {
     color: #f0b67f;
     background-color: #fe5f55;
