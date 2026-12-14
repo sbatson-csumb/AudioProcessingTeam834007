@@ -164,12 +164,45 @@
     {{ bootstrap.load_js() }}
 
     <script src="https://unpkg.com/wavesurfer.js@7/dist/wavesurfer.min.js"></script>
+    <script src="https://unpkg.com/wavesurfer.js@7/dist/plugins/regions.min.js"></script>
 
     <script>
         const wavesurfer = WaveSurfer.create({
             container: "#waveform",
             media: document.querySelector("audio"),
         });
+        const regions = wavesurfer.registerPlugin(WaveSurfer.Regions.create());
+
+        const startBox = document.querySelector("#opening_timestamp");
+        const endBox = document.querySelector("#closing_timestamp");
+        let shades = [];
+
+        function shade(start, end) {
+            shades.push(regions.addRegion({
+                start: start,
+                end: end,
+                color: "rgba(0, 0, 0, 0.25)",
+                drag: false,
+                resize: false,
+            }));
+        }
+
+        function shadeEnds() {
+            shades.forEach((region) => region.remove());
+            shades = [];
+
+            const total = wavesurfer.getDuration();
+            const opening = Number(startBox.value);
+            const closing = Number(endBox.value);
+            if (!total) return;
+
+            if (opening > 0) shade(0, Math.min(opening, total));
+            if (closing > 0 && closing < total) shade(closing, total);
+        }
+
+        startBox.addEventListener("input", shadeEnds);
+        endBox.addEventListener("input", shadeEnds);
+        wavesurfer.on("ready", shadeEnds);
         const loading = document.querySelector("#loading");
         loading.classList.remove("d-none");
         wavesurfer.on("ready", () => loading.classList.add("d-none"));
