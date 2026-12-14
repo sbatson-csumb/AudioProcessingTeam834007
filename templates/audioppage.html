@@ -7,6 +7,7 @@
     <title>Audio Processing Disorder</title>
     <link rel="stylesheet" href="/static/style.css">
     {{ bootstrap.load_css() }}
+
 </head>
 
 <body id="editor">
@@ -32,7 +33,7 @@
 
     <!-- New Control Insanity (HALP) -->
     <div id="controls">
-        <div id="waveform"> INSERT WAVEFORM HERE </div>
+        <div id="waveform"></div>
         <div class="text-center">
             <button type="button" id="reset-zoom" class="playback-button">Reset zoom</button>
         </div>
@@ -152,7 +153,26 @@
         </div>
     </div>
 
+    <div id="loading" class="d-none position-fixed top-0 start-0 w-100 h-100 bg-dark text-white text-center pt-5"
+         style="z-index: 2000">
+        <div class="spinner-border"></div>
+        <p>Loading audio...</p>
+    </div>
+
     {{ bootstrap.load_js() }}
+
+    <script src="https://unpkg.com/wavesurfer.js@7/dist/wavesurfer.min.js"></script>
+
+    <script>
+        const wavesurfer = WaveSurfer.create({
+            container: "#waveform",
+            media: document.querySelector("audio"),
+        });
+        const loading = document.querySelector("#loading");
+        loading.classList.remove("d-none");
+        wavesurfer.on("ready", () => loading.classList.add("d-none"));
+        wavesurfer.on("error", () => loading.classList.add("d-none"));
+    </script>
 </body>
 
 </html>
