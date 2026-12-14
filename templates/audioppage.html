@@ -38,6 +38,7 @@
             <button type="button" id="zoom-out" class="playback-button">Zoom out</button>
             <button type="button" id="reset-zoom" class="playback-button">Reset zoom</button>
             <button type="button" id="zoom-in" class="playback-button">Zoom in</button>
+            <button type="button" id="clear-pins" class="playback-button">Clear pins</button>
         </div>
         <div id="playback">
             <div id="seek-row">
@@ -239,6 +240,48 @@
             zoom = 0;
             wavesurfer.zoom(0);
         });
+
+        let pins = [];
+        let selection = null;
+
+        function drawSelection() {
+            if (selection) selection.remove();
+            selection = null;
+            if (pins.length < 2) return;
+
+            const times = pins.map((pin) => pin.start).sort((a, b) => a - b);
+            selection = regions.addRegion({
+                start: times[0],
+                end: times[1],
+                color: "rgba(255, 255, 255, 0.35)",
+                drag: false,
+                resize: false,
+            });
+        }
+
+        function clearPins() {
+            pins.forEach((pin) => pin.remove());
+            pins = [];
+            drawSelection();
+        }
+
+        function dropPin(time) {
+            if (pins.length === 2) clearPins();
+            const pin = regions.addRegion({ start: time, color: "black" });
+            pin.element.style.zIndex = 10;
+            pins.push(pin);
+            drawSelection();
+        }
+
+        document.querySelector("#waveform").addEventListener("contextmenu", (event) => {
+            event.preventDefault();
+            const wave = wavesurfer.getWrapper().getBoundingClientRect();
+            const fraction = (event.clientX - wave.left) / wave.width;
+            dropPin(Math.min(Math.max(fraction, 0), 1) * wavesurfer.getDuration());
+        });
+
+        regions.on("region-updated", drawSelection);
+        document.querySelector("#clear-pins").addEventListener("click", clearPins);
     </script>
 </body>
 
