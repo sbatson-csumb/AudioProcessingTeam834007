@@ -35,7 +35,7 @@
 #cue-finder,
 #trim,
 #waveform {
-    border: 2px dashed black;
+    border: none;
     padding: 10px;
 }
 
