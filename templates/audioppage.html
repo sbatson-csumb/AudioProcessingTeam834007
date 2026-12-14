@@ -19,7 +19,8 @@
             <h4>(The Program)</h4>
         </div>
         <div class="text-end">
-            <button type="button" id="help" class="playback-button">Help</button>
+            <button type="button" id="help" class="playback-button"
+                    data-bs-toggle="offcanvas" data-bs-target="#help-panel">Help</button>
         </div>
     </div>
 
@@ -140,6 +141,18 @@
             </audio>
         </div>
     {% endif %}
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="help-panel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Help</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <p>Instructions go here.</p>
+        </div>
+    </div>
+
+    {{ bootstrap.load_js() }}
 </body>
 
 </html>
