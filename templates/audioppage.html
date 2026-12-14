@@ -358,10 +358,43 @@
             if (Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
             event.preventDefault();
 
-            const step = Math.max(-5, Math.min(5, event.deltaY / 8));
+            const fit = wavesurfer.getWidth() / wavesurfer.getDuration();
+            const scale = zoom === 0 ? 1 : fit / zoom;
+            const step = Math.max(-5, Math.min(5, event.deltaY / 8)) * scale;
             const target = wavesurfer.getCurrentTime() + step;
             wavesurfer.setTime(Math.max(0, Math.min(target, wavesurfer.getDuration())));
         }, { passive: false });
+
+        const seek = document.querySelector("#seek");
+        const nowLabel = document.querySelector("#current-time");
+        const totalLabel = document.querySelector("#total-time");
+
+        function clock(seconds) {
+            const total = Math.round(seconds * 100);
+            const h = Math.floor(total / 360000);
+            const m = Math.floor(total / 6000) % 60;
+            const s = String(Math.floor(total / 100) % 60).padStart(2, "0");
+            const hundredths = String(total % 100).padStart(2, "0");
+
+            if (wavesurfer.getDuration() >= 3600) {
+                return h + ":" + String(m).padStart(2, "0") + ":" + s + "." + hundredths;
+            }
+            return m + ":" + s + "." + hundredths;
+        }
+
+        wavesurfer.on("ready", () => {
+            seek.step = 0.001;
+            seek.max = wavesurfer.getDuration();
+            nowLabel.textContent = clock(0);
+            totalLabel.textContent = clock(wavesurfer.getDuration());
+        });
+
+        wavesurfer.on("timeupdate", (time) => {
+            seek.value = time;
+            nowLabel.textContent = clock(time);
+        });
+
+        seek.addEventListener("input", () => wavesurfer.setTime(Number(seek.value)));
     </script>
 </body>
 

@@ -113,3 +113,7 @@
 #seek {
     flex: 1;
 }
+#current-time,
+#total-time {
+    font-variant-numeric: tabular-nums;
+}
