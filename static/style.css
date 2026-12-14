@@ -17,8 +17,8 @@
 
 #home {
     font-family: Arial, Helvetica, sans-serif;
-    color: black;
-    background-color: #976a38;
+    color: #f0b67f;
+    background-color: #45062e;
 }
 
 #evil {
@@ -27,8 +27,8 @@
 }
 
 #editor {
-    color: black;
-    background-color: #976a38;
+    color: #f0b67f;
+    background-color: #45062e;
 }
 
 #controls,
@@ -47,6 +47,18 @@
 #cue-finder {
     flex: 2;
 }
+
+#cue-finder form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+#cue-finder label {
+    margin-top: 8px;
+}
+
 #trim {
     flex: 3;
 }
@@ -66,23 +78,48 @@
 
 .playback-button {
     border: none;
-    border-radius: 40%;
+    border-radius: 16px;
     margin: 5px 5px;
     padding: 10px 10px;
     background-color: #fe5f55;
     color: #f0b67f;
     text-align: center;
     transition-duration: 0.4s;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
 }
 
 .playback-button:hover {
     border: none;
-    border-radius: 40%;
+    border-radius: 16px;
     margin: 5px 5px;
     padding: 10px 10px;
     background-color: #c7efcf;
     color: #fe5f55;
     text-align: center;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+.transform-button {
+    border: none;
+    border-radius: 16px;
+    margin: 5px 5px;
+    padding: 10px 10px;
+    background-color: black;
+    color: #fe5f55;
+    text-align: center;
+    transition-duration: 0.4s;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+.transform-button:hover {
+    border: none;
+    border-radius: 16px;
+    margin: 5px 5px;
+    padding: 10px 10px;
+    background-color: #c7efcf;
+    color: #fe5f55;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
 }
 
 .leave {
@@ -116,4 +153,108 @@
 #current-time,
 #total-time {
     font-variant-numeric: tabular-nums;
+}
+
+/* Better padding for UI elements */
+
+#head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0;
+    padding: 8px 24px;
+}
+#head h1,
+#head h4 {
+    margin: 0;
+}
+#head .text-end {
+    margin-left: auto;
+}
+#logo {
+    width: 90px;
+    margin: 0;
+}
+
+#editor .m-5 {
+    margin: 4px !important;
+}
+
+#controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0 12px 6px;
+    padding: 14px;
+}
+#cue-finder,
+#trim {
+    padding: 14px;
+}
+#waveform {
+    padding: 6px;
+}
+#trim form > div {
+    margin: 4px 0;
+}
+
+#cue-finder form {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 12px;
+}
+#cue-finder label {
+    margin: 0;
+    text-align: right;
+}
+#cue-finder input {
+    justify-self: start;
+}
+#cue-finder h5,
+#cue-finder input[type="submit"] {
+    grid-column: 1 / -1;
+    justify-self: center;
+}
+
+#waveform {
+    background-color: #493025;
+    border: none;
+    border-radius: 4px;
+}
+
+input[type="range"] {
+    appearance: none;
+    background: transparent;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: none;
+    border-radius: 100%;
+    background: #fe5f55;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+input[type="range"]::-moz-range-track {
+    height: 8px;
+    border-radius: 4px;
+    background: #493025;
+}
+
+input[type="range"]::-moz-range-progress {
+    height: 8px;
+    border-radius: 4px;
+    background: #fe5f55;
+}
+
+#cue-finder,
+#trim {
+    border: none;
+    border-radius: 8px;
+    background: #493025;
+    color: #f0b67f;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
 }

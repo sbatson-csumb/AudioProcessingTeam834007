@@ -2,12 +2,15 @@
 //    Kinda hard to give individual comments, there's a lot going on here, it's all documented in the source
         const wavesurfer = WaveSurfer.create({
             container: "#waveform",
+            barWidth: 2,
             // Changing the colors from the default
             waveColor: "#C7EfCf",
             progressColor: "#FF00FF",
             cursorColor: "#F0B67F",
             media: document.querySelector("audio"),
         });
+        wavesurfer.on("play", () => wavesurfer.setOptions({ autoCenter: false }));
+        wavesurfer.on("pause", () => wavesurfer.setOptions({ autoCenter: true }));
         const regions = wavesurfer.registerPlugin(WaveSurfer.Regions.create());
 
         const startBox = document.querySelector("#opening_timestamp");
@@ -121,7 +124,7 @@
 
         function dropPin(time) {
             if (pins.length === 2) clearPins();
-            const pin = regions.addRegion({ start: time, color: "black", drag: false });
+            const pin = regions.addRegion({ start: time, color: "#ffffff", drag: false });
             pin.element.style.zIndex = 10;
             pin.element.style.cursor = "grab";
             pins.push(pin);
