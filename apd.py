@@ -93,6 +93,7 @@ def audiopage(filename):
         # Also, casting the output_file path to string, since thats what the function expects
         # Documentation: https://www.geeksforgeeks.org/python/how-to-change-any-data-type-into-a-string-in-python/
         remove_audio_between_cues(filename_path, saved_sc, saved_ec, str(output_file))
+        return redirect(url_for("audiopage", filename=output_name))
 
         return redirect(url_for("audiopage", filename=output_name))
 
@@ -107,6 +108,7 @@ def audiopage(filename):
             time_form.closing_timestamp.data,
             str(output_file),
         )
+        return redirect(url_for("audiopage", filename=output_name))  # NEW
 
         return redirect(url_for("audiopage", filename=output_name))  # NEW
 
