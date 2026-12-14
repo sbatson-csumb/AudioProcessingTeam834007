@@ -185,8 +185,12 @@ def remove_audio_between_cues(
 
 # The world's most cursed way to manually strip the adverts from the beginning and end of a podcast:
 def strip_audio(input_file, opening_timestamp, closing_timestamp, output_file):
+    # Grabs the audio from the input file path
     audio = AudioSegment.from_file(input_file)
+    # sets the timeframe of the Audio that we want to keep, trimming off the rest at either end
     kept = audio[opening_timestamp * 1000 : closing_timestamp * 1000]
+    # Saves the part of the audio file we want to keep in the specified location of output_file
+    # Which is just a string filepath, similar to our other function.
     kept.export(output_file, format=output_file.split(".")[-1].lower())
 
 
