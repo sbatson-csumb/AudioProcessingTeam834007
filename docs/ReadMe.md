@@ -89,8 +89,8 @@ is setup, and all dependencies are installed either there or on your machine in 
 
 2. Remove vestigial buttons
 
-2. Create the logic for the automatic detection/removal of the opening and closing ads
+3. Create the logic for the automatic detection/removal of the opening and closing ads
 
-3. Look into loading the files faster if possible and then implement if able
+4. Look into loading the files faster if possible and then implement if able
 
-4. Add a method for users to create/select the cues within the application itself, rather than needing to supply them externally
+5. Add a method for users to create/select the cues within the application itself, rather than needing to supply them externally
