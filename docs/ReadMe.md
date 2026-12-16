@@ -63,9 +63,9 @@ Sam, Kam, Wolfe and Niko
 3. Unzip the files in a location where you want the project files to be located
 
 4. Open your teminal and use `cd` commands to enter the file where the project files are now located, then
-enter the file containing adp.py from there
+enter the file containing apd.py from there
 
-5. Follow the Install steps above to ensure the proper verionsof Python is setup, teh Virtual Environment (if desired),
+5. Follow the Install steps above to ensure the proper verionsof Python is setup, the Virtual Environment (if desired),
 is setup, and all dependencies are installed either there or on your machine in general
 
 6. Run the flask app cmmand in that same terminal once all installs are complete and checked
@@ -80,3 +80,17 @@ is setup, and all dependencies are installed either there or on your machine in 
 10. (Optional) Use the wave form controls to cut specific sections of the Audio you wish to remove as well
 
 11. Have Fun and Happy Listening!
+
+---
+
+## Future Work
+
+1. Add export button functionality
+
+2. Remove vestigial buttons
+
+2. Create the logic for the automatic detection/removal of the opening and closing ads
+
+3. Look into loading the files faster if possible and then implement if able
+
+4. Add a method for users to create/select the cues within the application itself, rather than needing to supply them externally
