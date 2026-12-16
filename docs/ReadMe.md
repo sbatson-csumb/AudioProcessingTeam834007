@@ -77,7 +77,7 @@ is setup, and all dependencies are installed either there or on your machine in 
 
 9. Submit the beginning and ending clips for the chunk of the audio you want to cut from the file
 
-10. (Optional) Use the wave form controls to cut specific sections of the Audio you wish to remove as well
+10. Use the wave form controls to cut The adds at the beginning and end manually
 
 11. Have Fun and Happy Listening!
 
@@ -85,12 +85,14 @@ is setup, and all dependencies are installed either there or on your machine in 
 
 ## Future Work
 
-1. Add export button functionality
+- [ ] Add export button functionality and waveform control trimming
 
-2. Remove vestigial buttons
+- [ ] Remove or repurpose vestigial buttons
 
-3. Create the logic for the automatic detection/removal of the opening and closing ads
+- [ ] Create the logic for the automatic detection/removal of the opening and closing ads
 
-4. Look into loading the files faster if possible and then implement if able
+- [ ] Look into loading the files faster if possible and then implement if able
 
-5. Add a method for users to create/select the cues within the application itself, rather than needing to supply them externally
+- [ ] Add a method for users to create/select the cues within the application itself, rather than needing to supply them externally
+
+- [ ] Add protections to prevent users from entering timestams in reverse for the trimming controls, or not, cause it could be **_funny_**

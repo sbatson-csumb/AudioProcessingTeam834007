@@ -1,3 +1,28 @@
+"""
+CST-205-1; Multimedia Design & Programming
+
+Auto Processing Disorder
+
+A Flask app that allows a user to manipulate an audio file to edit it using 
+functions rather than doing so 100% manually
+
+By: Samantha Batson, Kam Felton, Wolfe Magana, and Nikolii Proud
+
+12/16/2026
+
+Sam - Built basically all of teh driver logic fro the actual audio scrubbing/editing/cutting
+
+Kam - Created teh Waveform and the Flask forms related to it, as well as most of th button logic 
+        for interacting with it
+
+Wolfe - Designed and created all of the static assets, the basic shell of teh Flask apps early stages,
+        the color palette, and the first draft of the HTML and CSS files
+
+Niko - Edited the initial Flask form and html related to it to take file uploads and not convert them to plain text,
+        Hooked up the buttons in buttons.js, cleaned up some of teh files to better adhere to style guides for 
+        some of the languages, and did my best to document and comment in ways that would help my teammate,
+        oh, and wrote this and the ReadMe
+"""
 import random
 from flask import Flask, render_template, redirect, url_for, send_from_directory
 from flask_bootstrap import Bootstrap5
