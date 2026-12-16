@@ -82,7 +82,7 @@
     margin: 5px 5px;
     padding: 10px 10px;
     background-color: #fe5f55;
-    color: #f0b67f;
+    color: #45062e;
     text-align: center;
     transition-duration: 0.4s;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
@@ -94,7 +94,7 @@
     margin: 5px 5px;
     padding: 10px 10px;
     background-color: #c7efcf;
-    color: #fe5f55;
+    color: #45062e;
     text-align: center;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
 }
@@ -117,7 +117,7 @@
     margin: 5px 5px;
     padding: 10px 10px;
     background-color: #c7efcf;
-    color: #fe5f55;
+    color: #45062e;
     text-align: center;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
 }
@@ -219,7 +219,7 @@
 }
 
 #waveform {
-    background-color: #493025;
+    background-color: #45062E;
     border: none;
     border-radius: 4px;
 }
@@ -241,7 +241,7 @@ input[type="range"]::-moz-range-thumb {
 input[type="range"]::-moz-range-track {
     height: 8px;
     border-radius: 4px;
-    background: #493025;
+    background: #c7efcf;
 }
 
 input[type="range"]::-moz-range-progress {
@@ -254,7 +254,7 @@ input[type="range"]::-moz-range-progress {
 #trim {
     border: none;
     border-radius: 8px;
-    background: #493025;
-    color: #f0b67f;
+    background: #FE5F55;
+    color: #45062e;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
 }
